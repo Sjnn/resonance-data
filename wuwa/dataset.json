@@ -842,7 +842,7 @@
       "dataComplete": true,
       "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/characters/lucilla/icon.png",
       "ascensionMaterials": {
-        "bossMaterial": "Suncoveter\\",
+        "bossMaterial": "Suncoveter",
         "specialty": "Forget-Me-Not",
         "forgeryMaterial": "Spliced String",
         "weeklyBossMaterial": "We Who Question"
@@ -958,7 +958,7 @@
       "dataComplete": true,
       "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/characters/luuk-herssen/icon.png",
       "ascensionMaterials": {
-        "bossMaterial": "Suncoveter\\",
+        "bossMaterial": "Suncoveter",
         "specialty": "Edelschnee",
         "forgeryMaterial": "Waveworn Shard",
         "weeklyBossMaterial": "Gold in Memory"
@@ -988,7 +988,7 @@
       "dataComplete": true,
       "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/characters/lynae/icon.png",
       "ascensionMaterials": {
-        "bossMaterial": "Suncoveter\\",
+        "bossMaterial": "Suncoveter",
         "specialty": "Rimewisp",
         "forgeryMaterial": "Incomplete Combustor",
         "weeklyBossMaterial": "Dreamless Feather"
@@ -1453,7 +1453,7 @@
       "dataComplete": true,
       "remoteImageUrl": "https://raw.githubusercontent.com/Sjnn/resonance-data/main/wuwa/characters/suisui/icon.png",
       "ascensionMaterials": {
-        "bossMaterial": "Solidarity\\",
+        "bossMaterial": "Solidarity",
         "specialty": "Flowborne Dream",
         "forgeryMaterial": "Spliced String",
         "weeklyBossMaterial": "Skyward Glazed Heart"

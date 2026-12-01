@@ -11,7 +11,7 @@
     "wuwa": {
       "version": "2026.11.26",
       "path": "wuwa/dataset.json",
-      "sha256": "17864defe54ac5781653984ea301765d3145737229875d2c65d12d1261b37279",
+      "sha256": "08f0a4c60a4537c861a594eecd77990a7b0f7f3f5f19957df67d9b3c7572b039",
       "counts": {
         "characters": 61,
         "weapons": 87,
