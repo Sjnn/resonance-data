@@ -13,6 +13,10 @@ const VALID_WEAPONS = new Set(['Broadblade', 'Gauntlets', 'Pistols', 'Rectifier'
 const VALID_ROLES = new Set(['main-dps', 'sub-dps', 'buffer', 'sustain', 'debuffer']);
 const VALID_ROTATIONS = new Set(['sustained', 'quickswap']);
 
+function isAllowedDuplicateIcon(category, id) {
+  return category === 'characters' && id.startsWith('rover-');
+}
+
 function findEntityImage(entityDir, relativeUrlBase, candidateNames = IMAGE_NAMES) {
   for (const fileName of candidateNames) {
     if (fs.existsSync(path.join(entityDir, fileName))) {
@@ -22,21 +26,23 @@ function findEntityImage(entityDir, relativeUrlBase, candidateNames = IMAGE_NAME
   return undefined;
 }
 
-function verifyReferencedImage(category, dirName, url, fieldName) {
-  if (!url) return;
+function resolveLocalRepoPath(url) {
   const prefix = `${REPO_RAW_BASE}/`;
-  if (url.startsWith(prefix)) {
-    const relPath = url.slice(prefix.length);
-    const localPath = path.join(ROOT, relPath);
-    if (!fs.existsSync(localPath)) {
-      throw new Error(
-        `wuwa/${category}/${dirName}/data.json ${fieldName} references missing file: ${relPath}`
-      );
-    }
-  }
+  if (!url || !url.startsWith(prefix)) return undefined;
+  return path.join(ROOT, url.slice(prefix.length));
 }
 
-function loadCategoryFolders(category) {
+function verifyReferencedImage(category, dirName, url, fieldName) {
+  const localPath = resolveLocalRepoPath(url);
+  if (localPath && !fs.existsSync(localPath)) {
+    throw new Error(
+      `wuwa/${category}/${dirName}/data.json ${fieldName} references missing file: ${path.relative(ROOT, localPath)}`
+    );
+  }
+  return localPath;
+}
+
+function loadCategoryFolders(category, seenIconHashes) {
   const categoryDir = path.join(GAME_DIR, category);
   if (!fs.existsSync(categoryDir)) return [];
 
@@ -73,7 +79,24 @@ function loadCategoryFolders(category) {
     if (remoteImageUrl && !record.remoteImageUrl) {
       record.remoteImageUrl = remoteImageUrl;
     }
-    verifyReferencedImage(category, dir.name, record.remoteImageUrl, 'remoteImageUrl');
+
+    const localIconPath = verifyReferencedImage(category, dir.name, record.remoteImageUrl, 'remoteImageUrl');
+    if (localIconPath) {
+      const iconHash = crypto.createHash('sha256').update(fs.readFileSync(localIconPath)).digest('hex');
+      if (seenIconHashes.has(iconHash)) {
+        const prev = seenIconHashes.get(iconHash);
+        const bothRover =
+          isAllowedDuplicateIcon(category, dir.name) &&
+          isAllowedDuplicateIcon(prev.category, prev.id);
+        if (!bothRover) {
+          throw new Error(
+            `Duplicate icon hash (${iconHash.slice(0, 12)}) between wuwa/${prev.category}/${prev.id} and wuwa/${category}/${dir.name}`
+          );
+        }
+      } else {
+        seenIconHashes.set(iconHash, { category, id: dir.name });
+      }
+    }
 
     if (record.remoteSplashUrl) {
       verifyReferencedImage(category, dir.name, record.remoteSplashUrl, 'remoteSplashUrl');
@@ -87,10 +110,11 @@ function loadCategoryFolders(category) {
   return items;
 }
 
-const rawCharacters = loadCategoryFolders('characters');
-const weapons = loadCategoryFolders('weapons');
-const bosses = loadCategoryFolders('bosses');
-const echoes = loadCategoryFolders('echoes');
+const seenIconHashes = new Map();
+const rawCharacters = loadCategoryFolders('characters', seenIconHashes);
+const weapons = loadCategoryFolders('weapons', seenIconHashes);
+const bosses = loadCategoryFolders('bosses', seenIconHashes);
+const echoes = loadCategoryFolders('echoes', seenIconHashes);
 
 const weaponIds = new Set(weapons.map((w) => w.id));
 const echoIds = new Set(echoes.map((e) => e.id));
@@ -123,6 +147,10 @@ for (const b of bosses) {
 const builds = [];
 
 const characters = rawCharacters.map(({ build, ...charData }) => {
+  if (typeof charData.dataComplete !== 'boolean') {
+    throw new Error(`Character "${charData.id}" must explicitly set boolean "dataComplete"`);
+  }
+
   if (charData.dataComplete) {
     if (!VALID_ELEMENTS.has(charData.element)) {
       throw new Error(`Character "${charData.id}" has invalid element: ${charData.element}`);
@@ -174,12 +202,57 @@ const characters = rawCharacters.map(({ build, ...charData }) => {
   return charData;
 });
 
-const now = new Date().toISOString();
-const version = now.slice(0, 10).replace(/-/g, '.');
+function computeContentHash(payload) {
+  return crypto
+    .createHash('sha256')
+    .update(
+      JSON.stringify({
+        schemaVersion: payload.schemaVersion,
+        characters: payload.characters,
+        weapons: payload.weapons,
+        bosses: payload.bosses,
+        echoes: payload.echoes,
+        builds: payload.builds,
+      })
+    )
+    .digest('hex');
+}
+
+const datasetPath = path.join(GAME_DIR, 'dataset.json');
+const manifestPath = path.join(ROOT, 'manifest.json');
+
+const existingDataset = fs.existsSync(datasetPath)
+  ? JSON.parse(fs.readFileSync(datasetPath, 'utf8'))
+  : null;
+const existingManifest = fs.existsSync(manifestPath)
+  ? JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+  : null;
+
+const newContentHash = computeContentHash({
+  schemaVersion: 1,
+  characters,
+  weapons,
+  bosses,
+  echoes,
+  builds,
+});
+
+const contentUnchanged =
+  existingDataset &&
+  typeof existingDataset.updatedAt === 'string' &&
+  typeof existingDataset.version === 'string' &&
+  computeContentHash(existingDataset) === newContentHash;
+
+const now = contentUnchanged ? existingDataset.updatedAt : new Date().toISOString();
+const datasetVersion = contentUnchanged ? existingDataset.version : `synced-${now}`;
+const manifestVersion =
+  contentUnchanged && existingManifest?.games?.wuwa?.version
+    ? existingManifest.games.wuwa.version
+    : now.slice(0, 10).replace(/-/g, '.');
 
 const dataset = {
   schemaVersion: 1,
-  version: `synced-${now}`,
+  version: datasetVersion,
   updatedAt: now,
   characters,
   weapons,
@@ -188,7 +261,6 @@ const dataset = {
   builds,
 };
 
-const datasetPath = path.join(GAME_DIR, 'dataset.json');
 const datasetJson = JSON.stringify(dataset, null, 2) + '\n';
 fs.writeFileSync(datasetPath, datasetJson, 'utf8');
 
@@ -210,7 +282,7 @@ const manifest = {
   app: appInfo,
   games: {
     wuwa: {
-      version,
+      version: manifestVersion,
       path: 'wuwa/dataset.json',
       sha256,
       counts: {
@@ -224,6 +296,8 @@ const manifest = {
   },
 };
 
-fs.writeFileSync(path.join(ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-console.log(`Built wuwa/dataset.json (${characters.length} chars, ${weapons.length} weapons, ${bosses.length} bosses, ${echoes.length} echoes, ${builds.length} builds)`);
+fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+console.log(
+  `Built wuwa/dataset.json (${characters.length} chars, ${weapons.length} weapons, ${bosses.length} bosses, ${echoes.length} echoes, ${builds.length} builds) [${contentUnchanged ? 'unchanged' : 'updated'}]`
+);
 console.log(`SHA-256: ${sha256}`);

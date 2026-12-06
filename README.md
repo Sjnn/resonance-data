@@ -203,3 +203,12 @@ The repository is configured with a GitHub Actions workflow (`.github/workflows/
 * Triggers automatically when changes are pushed to `main` impacting any data file, `app-release.json`, or the build script.
 * Runs validation and builds `wuwa/dataset.json` and `manifest.json`.
 * Commits and pushes the updated dataset back to the branch automatically.
+
+---
+
+## Legal & Attribution Disclaimer
+
+This is an **unofficial, free fan project** and is not affiliated with, endorsed by, or associated with Kuro Games.
+
+* All *Wuthering Waves* assets, character names, weapon names, echo/boss names, icons, and game data belong to **Kuro Games**.
+* The MIT [LICENSE](LICENSE) in this repository covers **only the original repository code, build scripts, and data structure**. See [NOTICE](NOTICE) for details.
