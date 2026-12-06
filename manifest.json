@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T04:19:59.705Z",
+  "updatedAt": "2026-12-06T04:24:29.747Z",
   "app": {
     "latestVersion": "1.0.0",
     "minSupportedVersion": "1.0.0",
@@ -11,7 +11,7 @@
     "wuwa": {
       "version": "2026.12.06",
       "path": "wuwa/dataset.json",
-      "sha256": "5bdf260e843a230b0ede8d183a43453f583b920253e6abdb9ebae0c68b6ef94e",
+      "sha256": "11a7c6da2ba32b226b4e350cd7c0a07a4c045df6b3b00ff928e904e527ef271b",
       "counts": {
         "characters": 61,
         "weapons": 87,
