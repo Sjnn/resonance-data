@@ -39,5 +39,11 @@
       "Crit Rate",
       "Crit DMG"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Gold-Dissolving Feather",
+    "specialty": "Iris",
+    "forgeryMaterial": "Waveworn Residue",
+    "weeklyBossMaterial": "Dreamless Feather"
   }
 }

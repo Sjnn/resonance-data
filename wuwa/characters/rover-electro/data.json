@@ -36,5 +36,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Mysterious Code",
+    "specialty": "Pecok Flower",
+    "forgeryMaterial": "Metallic Drip",
+    "weeklyBossMaterial": "Monument Bell"
   }
 }

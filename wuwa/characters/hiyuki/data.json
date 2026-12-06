@@ -36,5 +36,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Our Choice",
+    "specialty": "Redbell",
+    "forgeryMaterial": "Polarizer",
+    "weeklyBossMaterial": "We Who Question"
   }
 }

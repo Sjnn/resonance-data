@@ -39,5 +39,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Thundering Mephis Core",
+    "specialty": "Iris",
+    "forgeryMaterial": "Waveworn Residue",
+    "weeklyBossMaterial": "Monument Bell"
   }
 }

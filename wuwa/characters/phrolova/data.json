@@ -38,5 +38,11 @@
       "ATK%",
       "Resonance Skill DMG"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Truth in Lies",
+    "specialty": "Afterlife",
+    "forgeryMaterial": "Helix",
+    "weeklyBossMaterial": "The Netherworld"
   }
 }

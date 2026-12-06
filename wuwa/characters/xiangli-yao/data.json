@@ -38,5 +38,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Hidden Thunder Tacet Core",
+    "specialty": "Violet Coral",
+    "forgeryMaterial": "Cadence Seed",
+    "weeklyBossMaterial": "Unending Destruction"
   }
 }

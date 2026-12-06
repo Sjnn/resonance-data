@@ -38,5 +38,11 @@
       "Energy Regen",
       "ATK%"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Suncoveter",
+    "specialty": "Rimewisp",
+    "forgeryMaterial": "Incomplete Combustor",
+    "weeklyBossMaterial": "Dreamless Feather"
   }
 }

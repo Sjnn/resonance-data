@@ -38,5 +38,11 @@
       "HP%",
       "ATK%"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Solidarity",
+    "specialty": "Flowborne Dream",
+    "forgeryMaterial": "Spliced String",
+    "weeklyBossMaterial": "Skyward Glazed Heart"
   }
 }

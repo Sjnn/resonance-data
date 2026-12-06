@@ -39,5 +39,11 @@
       "Energy Regen",
       "ATK%"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Nightmare Flashdrive",
+    "specialty": "Past Reveries",
+    "forgeryMaterial": "Incomplete Combustor",
+    "weeklyBossMaterial": "We Who Question"
   }
 }

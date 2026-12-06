@@ -42,5 +42,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Unfading Glory",
+    "specialty": "Bloodleaf Viburnum",
+    "forgeryMaterial": "Waveworn Residue",
+    "weeklyBossMaterial": "The Netherworld"
   }
 }

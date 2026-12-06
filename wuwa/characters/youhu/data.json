@@ -40,5 +40,11 @@
       "Crit Rate",
       "Crit DMG"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Topological Confinement",
+    "specialty": "Violet Coral",
+    "forgeryMaterial": "Cadence Seed",
+    "weeklyBossMaterial": "Monument Bell"
   }
 }

@@ -40,5 +40,11 @@
       "Crit Rate",
       "Crit DMG"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Roaring Rock Fist",
+    "specialty": "Lanternberry",
+    "forgeryMaterial": "Cadence Seed",
+    "weeklyBossMaterial": "Unending Destruction"
   }
 }

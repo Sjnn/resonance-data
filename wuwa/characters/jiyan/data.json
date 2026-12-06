@@ -38,5 +38,11 @@
       "ATK%",
       "Heavy Attack DMG"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Roaring Grief",
+    "specialty": "Coriolus",
+    "forgeryMaterial": "Waveworn Residue",
+    "weeklyBossMaterial": "Monument Bell"
   }
 }

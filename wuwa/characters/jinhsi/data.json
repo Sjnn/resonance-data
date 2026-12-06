@@ -38,5 +38,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Elegy Tacet Core",
+    "specialty": "Loong's Pearl",
+    "forgeryMaterial": "Waveworn Residue",
+    "weeklyBossMaterial": "Sentinel's Dagger"
   }
 }

@@ -37,5 +37,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Our Choice",
+    "specialty": "Moss Amber",
+    "forgeryMaterial": "Polarizer",
+    "weeklyBossMaterial": "Gold in Memory"
   }
 }

@@ -39,5 +39,11 @@
       "ATK%",
       "Resonance Liberation DMG"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Sound-Keeping Tacet Core",
+    "specialty": "Wintry Bell",
+    "forgeryMaterial": "Metallic Drip",
+    "weeklyBossMaterial": "Monument Bell"
   }
 }

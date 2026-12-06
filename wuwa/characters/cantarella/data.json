@@ -39,5 +39,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Cleansing Conch",
+    "specialty": "Seaside Cendrelis",
+    "forgeryMaterial": "Helix",
+    "weeklyBossMaterial": "When Irises Bloom"
   }
 }

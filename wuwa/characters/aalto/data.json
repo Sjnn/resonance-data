@@ -41,5 +41,11 @@
       "ATK%",
       "Basic Attack DMG"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Roaring Rock Fist",
+    "specialty": "Wintry Bell",
+    "forgeryMaterial": "Phlogiston",
+    "weeklyBossMaterial": "Monument Bell"
   }
 }

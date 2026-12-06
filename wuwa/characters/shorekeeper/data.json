@@ -40,5 +40,11 @@
       "Crit DMG",
       "Flat HP"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Topological Confinement",
+    "specialty": "Nova",
+    "forgeryMaterial": "Helix",
+    "weeklyBossMaterial": "Sentinel's Dagger"
   }
 }

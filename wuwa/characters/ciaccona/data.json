@@ -40,5 +40,11 @@
       "ATK%",
       "Resonance Liberation DMG"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Blazing Bone",
+    "specialty": "Golden Fleece",
+    "forgeryMaterial": "Phlogiston",
+    "weeklyBossMaterial": "When Irises Bloom"
   }
 }

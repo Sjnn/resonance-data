@@ -40,5 +40,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Abyssal Husk",
+    "specialty": "Summer Flower",
+    "forgeryMaterial": "Waveworn Residue",
+    "weeklyBossMaterial": "When Irises Bloom"
   }
 }

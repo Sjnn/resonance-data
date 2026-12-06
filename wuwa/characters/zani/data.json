@@ -39,5 +39,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Platinum Core",
+    "specialty": "Sword Acorus",
+    "forgeryMaterial": "Cadence Seed",
+    "weeklyBossMaterial": "The Netherworld"
   }
 }

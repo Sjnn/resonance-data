@@ -39,5 +39,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Truth in Lies",
+    "specialty": "Wintry Bell",
+    "forgeryMaterial": "Metallic Drip",
+    "weeklyBossMaterial": "Curse of the Abyss"
   }
 }

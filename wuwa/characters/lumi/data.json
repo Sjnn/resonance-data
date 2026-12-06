@@ -41,5 +41,11 @@
       "Basic Attack DMG",
       "ATK%"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Thundering Tacet Core",
+    "specialty": "Terraspawn Fungus",
+    "forgeryMaterial": "Waveworn Residue",
+    "weeklyBossMaterial": "Sentinel"
   }
 }

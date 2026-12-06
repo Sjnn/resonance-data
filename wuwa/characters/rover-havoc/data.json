@@ -39,5 +39,11 @@
       "Resonance Liberation DMG",
       "Basic Attack DMG"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Mysterious Code",
+    "specialty": "Pecok Flower",
+    "forgeryMaterial": "Metallic Drip",
+    "weeklyBossMaterial": "Dreamless Feather"
   }
 }

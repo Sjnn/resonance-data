@@ -39,5 +39,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Abyssal Husk",
+    "specialty": "Sliverglow Bloom",
+    "forgeryMaterial": "Cadence Seed",
+    "weeklyBossMaterial": "The Netherworld"
   }
 }

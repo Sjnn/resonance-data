@@ -44,5 +44,11 @@
       "Basic Attack DMG",
       "ATK%"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Blazing Bone",
+    "specialty": "Golden Fleece",
+    "forgeryMaterial": "Metallic Drip",
+    "weeklyBossMaterial": "The Netherworld"
   }
 }

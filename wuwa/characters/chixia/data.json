@@ -39,5 +39,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Rage Tacet Core",
+    "specialty": "Belle Poppy",
+    "forgeryMaterial": "Phlogiston",
+    "weeklyBossMaterial": "Monument Bell"
   }
 }

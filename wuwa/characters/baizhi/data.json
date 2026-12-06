@@ -40,5 +40,11 @@
       "Flat HP",
       "DEF%"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Sound-Keeping Tacet Core",
+    "specialty": "Lanternberry",
+    "forgeryMaterial": "Helix",
+    "weeklyBossMaterial": "Monument Bell"
   }
 }

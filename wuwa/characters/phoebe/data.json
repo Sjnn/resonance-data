@@ -42,5 +42,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Cleansing Conch",
+    "specialty": "Firecracker Jewelweed",
+    "forgeryMaterial": "Helix",
+    "weeklyBossMaterial": "Sentinel"
   }
 }

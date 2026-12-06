@@ -38,5 +38,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Blighted Crown of Puppet King",
+    "specialty": "Stone Rose",
+    "forgeryMaterial": "Phlogiston",
+    "weeklyBossMaterial": "Curse of the Abyss"
   }
 }

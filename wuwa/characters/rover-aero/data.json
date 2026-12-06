@@ -41,5 +41,11 @@
       "Crit DMG",
       "Resonance Skill DMG"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Mysterious Code",
+    "specialty": "Pecok Flower",
+    "forgeryMaterial": "Metallic Drip",
+    "weeklyBossMaterial": "When Irises Bloom"
   }
 }

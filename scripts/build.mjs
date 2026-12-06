@@ -13,13 +13,27 @@ const VALID_WEAPONS = new Set(['Broadblade', 'Gauntlets', 'Pistols', 'Rectifier'
 const VALID_ROLES = new Set(['main-dps', 'sub-dps', 'buffer', 'sustain', 'debuffer']);
 const VALID_ROTATIONS = new Set(['sustained', 'quickswap']);
 
-function findEntityImage(entityDir, relativeUrlBase) {
-  for (const fileName of IMAGE_NAMES) {
+function findEntityImage(entityDir, relativeUrlBase, candidateNames = IMAGE_NAMES) {
+  for (const fileName of candidateNames) {
     if (fs.existsSync(path.join(entityDir, fileName))) {
       return `${REPO_RAW_BASE}/${relativeUrlBase}/${fileName}`;
     }
   }
   return undefined;
+}
+
+function verifyReferencedImage(category, dirName, url, fieldName) {
+  if (!url) return;
+  const prefix = `${REPO_RAW_BASE}/`;
+  if (url.startsWith(prefix)) {
+    const relPath = url.slice(prefix.length);
+    const localPath = path.join(ROOT, relPath);
+    if (!fs.existsSync(localPath)) {
+      throw new Error(
+        `wuwa/${category}/${dirName}/data.json ${fieldName} references missing file: ${relPath}`
+      );
+    }
+  }
 }
 
 function loadCategoryFolders(category) {
@@ -52,9 +66,19 @@ function loadCategoryFolders(category) {
     }
     seenIds.add(record.id);
 
-    const remoteImageUrl = findEntityImage(entityDir, `wuwa/${category}/${dir.name}`);
+    const remoteImageUrl = findEntityImage(entityDir, `wuwa/${category}/${dir.name}`, IMAGE_NAMES);
+    if (!remoteImageUrl && !record.remoteImageUrl) {
+      throw new Error(`Missing icon image (${IMAGE_NAMES.join(', ')}) in wuwa/${category}/${dir.name}`);
+    }
     if (remoteImageUrl && !record.remoteImageUrl) {
       record.remoteImageUrl = remoteImageUrl;
+    }
+    verifyReferencedImage(category, dir.name, record.remoteImageUrl, 'remoteImageUrl');
+
+    if (record.remoteSplashUrl) {
+      verifyReferencedImage(category, dir.name, record.remoteSplashUrl, 'remoteSplashUrl');
+    } else {
+      findEntityImage(entityDir, `wuwa/${category}/${dir.name}`, SPLASH_NAMES);
     }
 
     items.push(record);
@@ -67,6 +91,35 @@ const rawCharacters = loadCategoryFolders('characters');
 const weapons = loadCategoryFolders('weapons');
 const bosses = loadCategoryFolders('bosses');
 const echoes = loadCategoryFolders('echoes');
+
+const weaponIds = new Set(weapons.map((w) => w.id));
+const echoIds = new Set(echoes.map((e) => e.id));
+
+for (const w of weapons) {
+  if (!VALID_WEAPONS.has(w.weaponType)) {
+    throw new Error(`Weapon "${w.id}" has invalid weaponType: ${w.weaponType}`);
+  }
+  if (w.rarity !== 4 && w.rarity !== 5) {
+    throw new Error(`Weapon "${w.id}" has invalid rarity: ${w.rarity}`);
+  }
+}
+
+for (const b of bosses) {
+  if (b.element && !VALID_ELEMENTS.has(b.element)) {
+    throw new Error(`Boss "${b.id}" has invalid element: ${b.element}`);
+  }
+  if (b.echoSetId && !echoIds.has(b.echoSetId)) {
+    throw new Error(`Boss "${b.id}" references unknown echoSetId: "${b.echoSetId}"`);
+  }
+  if (Array.isArray(b.echoSetIds)) {
+    for (const eid of b.echoSetIds) {
+      if (!echoIds.has(eid)) {
+        throw new Error(`Boss "${b.id}" references unknown echoSetIds entry: "${eid}"`);
+      }
+    }
+  }
+}
+
 const builds = [];
 
 const characters = rawCharacters.map(({ build, ...charData }) => {
@@ -90,9 +143,27 @@ const characters = rawCharacters.map(({ build, ...charData }) => {
     if (charData.rotationType && !VALID_ROTATIONS.has(charData.rotationType)) {
       throw new Error(`Character "${charData.id}" has invalid rotationType: ${charData.rotationType}`);
     }
+    if (!charData.ascensionMaterials || typeof charData.ascensionMaterials !== 'object') {
+      throw new Error(`Character "${charData.id}" is missing ascensionMaterials`);
+    }
   }
 
   if (build && typeof build === 'object') {
+    if (Array.isArray(build.weapons)) {
+      for (const wid of build.weapons) {
+        if (!weaponIds.has(wid)) {
+          throw new Error(`Character "${charData.id}" build references unknown weapon: "${wid}"`);
+        }
+      }
+    }
+    if (Array.isArray(build.echoSets)) {
+      for (const eid of build.echoSets) {
+        if (!echoIds.has(eid)) {
+          throw new Error(`Character "${charData.id}" build references unknown echoSet: "${eid}"`);
+        }
+      }
+    }
+
     builds.push({
       characterId: charData.id,
       role: Array.isArray(charData.roles) && charData.roles[0] ? charData.roles[0] : 'main-dps',

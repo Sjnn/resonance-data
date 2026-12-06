@@ -36,5 +36,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Forged Empyrean",
+    "specialty": "Miasmic Branch",
+    "forgeryMaterial": "Polarizer",
+    "weeklyBossMaterial": "Remnant of the Wheel"
   }
 }

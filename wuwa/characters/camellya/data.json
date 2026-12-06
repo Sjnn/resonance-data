@@ -38,5 +38,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Topological Confinement",
+    "specialty": "Nova",
+    "forgeryMaterial": "Metallic Drip",
+    "weeklyBossMaterial": "Dreamless Feather"
   }
 }

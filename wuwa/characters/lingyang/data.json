@@ -40,5 +40,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Sound-Keeping Tacet Core",
+    "specialty": "Coriolus",
+    "forgeryMaterial": "Cadence Seed",
+    "weeklyBossMaterial": "Unending Destruction"
   }
 }

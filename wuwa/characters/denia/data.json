@@ -36,5 +36,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Burning Judgment",
+    "specialty": "Dream of Stars",
+    "forgeryMaterial": "Spliced String",
+    "weeklyBossMaterial": "We Who Question"
   }
 }

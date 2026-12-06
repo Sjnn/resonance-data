@@ -40,5 +40,11 @@
       "Flat ATK",
       "HP%"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Howler Core",
+    "specialty": "Belle Poppy",
+    "forgeryMaterial": "Helix",
+    "weeklyBossMaterial": "Monument Bell"
   }
 }

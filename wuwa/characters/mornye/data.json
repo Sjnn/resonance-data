@@ -39,5 +39,11 @@
       "Crit DMG",
       "HP%"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Burning Judgment",
+    "specialty": "Gemini Spore",
+    "forgeryMaterial": "Carved Crystal",
+    "weeklyBossMaterial": "The Netherworld"
   }
 }

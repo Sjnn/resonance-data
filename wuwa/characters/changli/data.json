@@ -41,5 +41,11 @@
       "Resonance Skill DMG",
       "ATK%"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Rage Tacet Core",
+    "specialty": "Pavo Plum",
+    "forgeryMaterial": "Metallic Drip",
+    "weeklyBossMaterial": "Sentinel's Dagger"
   }
 }

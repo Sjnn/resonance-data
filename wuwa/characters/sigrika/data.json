@@ -36,5 +36,11 @@
       "Energy Regen",
       "ATK%"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Our Choice",
+    "specialty": "Arithmetic Shell",
+    "forgeryMaterial": "Waveworn Shard",
+    "weeklyBossMaterial": "Gold in Memory"
   }
 }

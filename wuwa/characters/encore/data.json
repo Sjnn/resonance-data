@@ -38,5 +38,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Rage Tacet Core",
+    "specialty": "Pecok Flower",
+    "forgeryMaterial": "Helix",
+    "weeklyBossMaterial": "Dreamless Feather"
   }
 }

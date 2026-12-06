@@ -36,5 +36,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Roaring Rock Fist",
+    "specialty": "Wintry Bell",
+    "forgeryMaterial": "Metallic Drip",
+    "weeklyBossMaterial": "Unending Destruction"
   }
 }

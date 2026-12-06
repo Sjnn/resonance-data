@@ -41,5 +41,11 @@
       "Resonance Skill DMG",
       "ATK%"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Group Abomination Core",
+    "specialty": "Coriolus",
+    "forgeryMaterial": "Helix",
+    "weeklyBossMaterial": "Dreamless Feather"
   }
 }

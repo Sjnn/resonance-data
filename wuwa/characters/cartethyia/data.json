@@ -39,5 +39,11 @@
       "Basic Attack DMG",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Unfading Glory",
+    "specialty": "Bamboo Iris",
+    "forgeryMaterial": "Metallic Drip",
+    "weeklyBossMaterial": "When Irises Bloom"
   }
 }

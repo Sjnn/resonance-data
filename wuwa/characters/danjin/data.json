@@ -41,5 +41,11 @@
       "ATK%",
       "Energy Regen"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Strife Tacet Core",
+    "specialty": "Belle Poppy",
+    "forgeryMaterial": "Metallic Drip",
+    "weeklyBossMaterial": "Dreamless Feather"
   }
 }

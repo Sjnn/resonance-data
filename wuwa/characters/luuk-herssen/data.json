@@ -37,5 +37,11 @@
       "ATK%",
       "Basic Attack DMG"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Suncoveter",
+    "specialty": "Edelschnee",
+    "forgeryMaterial": "Waveworn Shard",
+    "weeklyBossMaterial": "Gold in Memory"
   }
 }

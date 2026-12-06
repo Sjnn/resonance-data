@@ -42,5 +42,11 @@
       "Basic Attack DMG",
       "ATK%"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Sound-Keeping Tacet Core",
+    "specialty": "Lanternberry",
+    "forgeryMaterial": "Helix",
+    "weeklyBossMaterial": "Monument Bell"
   }
 }

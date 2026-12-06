@@ -40,5 +40,11 @@
       "Resonance Liberation DMG",
       "ATK%"
     ]
+  },
+  "ascensionMaterials": {
+    "bossMaterial": "Rage Tacet Core",
+    "specialty": "Coriolus",
+    "forgeryMaterial": "Phlogiston",
+    "weeklyBossMaterial": "Monument Bell"
   }
 }
